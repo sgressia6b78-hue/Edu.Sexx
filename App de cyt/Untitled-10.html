@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduSexApp</title>
+  <style>
+    body {
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .phone {
+      width: 100%;
+      max-width: 420px;
+      height: 95vh;
+      background: #ffe6f0;
+      border: 2px solid #ccc;
+      border-radius: 25px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0px 6px 12px rgba(0,0,0,0.2);
+    }
+
+    header {
+      background: #ff4d94;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 1.2em;
+    }
+
+    .page {
+      flex: 1;
+      display: none;
+      padding: 15px;
+      overflow-y: auto;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* --- SOLO inicio decorado --- */
+    #home {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 100%;
+      padding: 0;
+    }
+
+    .welcome-box {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
+      max-width: 300px;
+    }
+
+    .welcome-box h2 {
+      color: #ff3385;
+      margin-bottom: 10px;
+    }
+
+    .tip {
+      margin-top: 15px;
+      padding: 10px;
+      background: #ffd6eb;
+      border-radius: 10px;
+      font-style: italic;
+      color: #d63384;
+    }
+
+    /* Tarjetas generales */
+    .card {
+      background: white;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 12px;
+      box-shadow: 0px 3px 5px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .source {
+      font-size: 0.7em;
+      color: #777;
+      text-align: right;
+      margin-top: 5px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-around;
+      background: #ff80bf;
+      padding: 10px 0;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    nav button:hover {
+      background: #ff3385;
+    }
+
+    footer {
+      background: #ffd6eb;
+      text-align: center;
+      font-size: 0.8em;
+      padding: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <header>📱 EduSexApp</header>
+
+    <!-- Página de inicio -->
+    <div id="home" class="page active">
+      <div class="welcome-box">
+        <h2>🎀 Bienvenido</h2>
+        <p>EduSexApp es tu espacio digital para aprender y prevenir el embarazo adolescente.</p>
+        <div class="tip" id="randomTip"></div>
+      </div>
+    </div>
+
+    <!-- Información -->
+    <div id="info" class="page">
+      <h2>ℹ️ Información</h2>
+      <div class="card">
+        <p>El embarazo adolescente ocurre entre los 10 y 19 años, etapa donde el cuerpo aún no está totalmente preparado.</p>
+        <div class="source">Fuente: OMS</div>
+      </div>
+      <div class="card">
+        <p>Las adolescentes embarazadas tienen más riesgo de complicaciones durante el parto.</p>
+        <div class="source">Fuente: MINSA</div>
+      </div>
+      <div class="card">
+        <p>El abandono escolar es una de las principales consecuencias del embarazo adolescente.</p>
+        <div class="source">Fuente: UNICEF</div>
+      </div>
+      <div class="card">
+        <p>La prevención es posible con información, comunicación familiar y educación sexual integral.</p>
+        <div class="source">Fuente: OMS</div>
+      </div>
+    </div>
+
+    <!-- Preguntas frecuentes -->
+    <div id="faq" class="page">
+      <h2>❓ Preguntas Frecuentes</h2>
+      <div class="card">
+        <p><b>¿Qué debo hacer si tengo dudas?</b> Habla con un profesional de salud o con un adulto de confianza.</p>
+        <div class="source">Fuente: MINSA</div>
+      </div>
+      <div class="card">
+        <p><b>¿Los anticonceptivos son seguros?</b> Sí, si se usan de forma adecuada y bajo orientación médica.</p>
+        <div class="source">Fuente: OMS</div>
+      </div>
+      <div class="card">
+        <p><b>¿Es normal tener miedo de hablar del tema?</b> Sí, pero es importante informarse y expresarse con confianza.</p>
+        <div class="source">Fuente: UNICEF</div>
+      </div>
+    </div>
+
+    <!-- Centros de ayuda -->
+    <div id="help" class="page">
+      <h2>🏥 Centros de Ayuda</h2>
+      <div class="card">
+        <p>📞 MINSA: Línea 113 opción 5</p>
+        <div class="source">Fuente: MINSA</div>
+      </div>
+      <div class="card">
+        <p>📍 Acude al centro de salud más cercano a tu distrito.</p>
+        <div class="source">Fuente: MINSA</div>
+      </div>
+      <div class="card">
+        <p>📞 Línea 100: Apoyo en casos de violencia y orientación.</p>
+        <div class="source">Fuente: Ministerio de la Mujer</div>
+      </div>
+    </div>
+
+    <!-- Contacto -->
+    <div id="contact" class="page">
+      <h2>📞 Contacto</h2>
+      <div class="card">
+        <p>Escríbenos a: <b>orientacion@edusexapp.com</b></p>
+        <div class="source">Fuente: Proyecto Escolar</div>
+      </div>
+      <div class="card">
+        <p>Habla con el orientador de tu colegio o profesores de confianza.</p>
+        <div class="source">Fuente: MINEDU</div>
+      </div>
+    </div>
+
+    <!-- Menú inferior -->
+    <nav>
+      <button onclick="showPage('home')">🏠 Inicio</button>
+      <button onclick="showPage('info')">ℹ️ Info</button>
+      <button onclick="showPage('faq')">❓ FAQ</button>
+      <button onclick="showPage('help')">🏥 Ayuda</button>
+      <button onclick="showPage('contact')">📞 Contacto</button>
+    </nav>
+
+    <footer>© 2025 EduSexApp</footer>
+  </div>
+
+  <script>
+    function showPage(id) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // Consejos aleatorios
+    const tips = [
+      "Hablar con tus padres fortalece la confianza.",
+      "El preservativo es el único método que protege de ITS y embarazo.",
+      "No creas en mitos, busca información científica.",
+      "Cuidarte es respetar tu futuro.",
+      "La educación sexual es un derecho."
+    ];
+    document.getElementById("randomTip").innerText =
+      "💡 Consejo: " + tips[Math.floor(Math.random() * tips.length)];
+  </script>
+</body>
+</html>
